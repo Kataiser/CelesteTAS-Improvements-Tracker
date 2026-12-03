@@ -41,10 +41,12 @@ def run_syncs():
     parser.add_argument('--file', help="Test a specific file only")
     parser.add_argument('--all', action='store_true', help="Run all sync checks", default=False)
     parser.add_argument('--safe', action='store_true', help="Disable database writes", default=False)
+    parser.add_argument('--no_updates', action='store_true', help="Disable mod updates", default=False)
     cli_project = parser.parse_args().project
     force_file = parser.parse_args().file
     force_run_all = parser.parse_args().all
     safe = parser.parse_args().safe
+    no_updates = parser.parse_args().no_updates
     utils.init_sentry('game_sync', safe)
 
     try:
@@ -77,7 +79,7 @@ def run_syncs():
 
     try:
         for project_id in test_project_ids:
-            sync_test(project_id, cli_project or force_run_all, force_file, safe)
+            sync_test(project_id, cli_project or force_run_all, force_file, safe, not no_updates)
     except Exception:
         log_error()
         close_game()
@@ -90,7 +92,7 @@ def run_syncs():
     sentry_sdk.metrics.distribution('sync-all_checks_total_time', elapsed_time)
 
 
-def sync_test(project_id: int, force: bool, force_file: str | None, safe_mode: bool = False):
+def sync_test(project_id: int, force: bool, force_file: str | None, safe_mode: bool = False, do_mod_updates: bool = True):
     global sleep_scale, sentry_attributes
     start_time = time.time()
     current_log = io.StringIO()
@@ -151,7 +153,12 @@ def sync_test(project_id: int, force: bool, force_file: str | None, safe_mode: b
     db.misc.set('last_game_sync_start_time', int(start_time))
     log.info(f"Environment state changes: {DeepDiff(prev_environment_state, environment_state, ignore_order=True, ignore_numeric_type_changes=True, verbose_level=2)}")
     remove_save_files()
-    update_mods(mods_to_load)
+
+    if do_mod_updates:
+        update_mods(mods_to_load)
+    else:
+        log.warning("Skipping mod updates")
+
     get_mod_everest_yaml.cache_clear()
     generate_blacklist(mods_to_load)
     log.info(f"Created blacklist, launching game with {len(mods_to_load)} mod{plural(mods_to_load)}")
