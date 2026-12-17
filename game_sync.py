@@ -615,7 +615,7 @@ def remove_save_files():
 
     if platform.system() == 'Linux':
         saves_dir = Path('~/.local/share/Celeste/Saves').expanduser()
-        backups_dir = Path('~/.local/share/Celeste/Saves/Backups').expanduser()
+        backups_dir = Path('~/.local/share/Celeste/Backups').expanduser()
         save_files += [saves_dir / file for file in os.listdir(saves_dir) if re_save_file.match(file)]
         save_files += [backups_dir / file for file in os.listdir(backups_dir) if re_save_file.match(file)]
 
