@@ -166,7 +166,7 @@ async def command_register_project(interaction: discord.Interaction, name: str, 
     accessible_repos = [i['full_name'] for i in orjson.loads(r.content)['repositories']]
     if repo not in accessible_repos:
         await utils.report_error(client, f"Repo {repo} not in accessible to installation: {accessible_repos}")
-        await respond(interaction, f"Github app installation cannot access the repo.")
+        await respond(interaction, f"Github app installation cannot access the repo, please add it at <https://github.com/apps/celestetas-improvements-tracker>.")
         return
 
     # verify not adding run sync check to a lobby
