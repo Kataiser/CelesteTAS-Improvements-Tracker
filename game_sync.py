@@ -1022,7 +1022,7 @@ def sid_is_valid(sid: str) -> bool:
 
 log: Union[logging.Logger, utils.LogPlaceholder] = utils.LogPlaceholder()
 re_redact_token = re.compile(r"'token': '[^']*'")
-re_save_file = re.compile(r"([1-9]|\d{2,})(?:-modsavedata|-mod(?:save|session)-\w+)?\.celeste")
+re_save_file = re.compile(r"([1-9]|\d{2,})(?:-modsavedata|-mod(?:save|session)-[\w\s]+)?\.celeste")
 game_sync_hash = None
 sleep_scale = 1.0
 gb_mods_cache: dict | None = None
