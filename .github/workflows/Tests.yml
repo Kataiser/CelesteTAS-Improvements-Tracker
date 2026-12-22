@@ -30,7 +30,7 @@ jobs:
     - name: Install dependencies
       run: |
         uv sync
-        uv pip install coverage
+        uv add coverage
     - name: Save credentials
       env:
         ENV: ${{ secrets.ENV }}
