@@ -41,7 +41,7 @@ jobs:
       run: |
         echo "GitHub Actions runner" > host
         mkdir mods
-        coverage run -m pytest tests.py
+        uv run coverage run -m pytest tests.py
     - name: Upload coverage reports to Codecov
       uses: codecov/codecov-action@v7
       env:
