@@ -26,5 +26,4 @@ host.toml
 /log_history_months
 archivelist.txt
 uv.lock
-pyproject.toml
 generate_maingame_vids.log
